@@ -34,8 +34,9 @@ div#notebook-container {
 #notebook-container .rendered_html tbody tr {background:var(--page)}
 #notebook-container .rendered_html tbody tr:nth-child(odd),
 #notebook-container .rendered_html tbody tr:hover {background:var(--panel)}
+/* Jupyter isolates each output in its own stacking context. */
+#notebook-container .output_png {background:var(--page)}
 #notebook-container .output_png img,#notebook-container .output_svg svg {max-width:100%;height:auto}
-#notebook-container .output_png img {background:#fff}
 #notebook-container .highlight span {color:var(--ink)}
 #notebook-container .highlight .c,#notebook-container .highlight .c1 {color:var(--muted)}
 #notebook-container .highlight .k,#notebook-container .highlight .kn,

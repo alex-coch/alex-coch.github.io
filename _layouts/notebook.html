@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="/assets/notebook.css?v=1">
   <script defer src="/assets/portfolio-nav.js?v=9"></script>
   <script defer src="/assets/notebook.js?v=1"></script>
+<link rel="stylesheet" href="/assets/ml-plots.css?v=1">
+<script defer src="/assets/ml-plots.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -50,7 +52,7 @@
       <p>{{ page.result | escape }}</p>
       {% if page.figure %}
       <figure class="archive-figure">
-        <img src="{{ page.figure }}" width="{{ page.figure_width }}" height="{{ page.figure_height }}" alt="{{ page.figure_alt | escape }}">
+        <img src="{{ page.figure }}" width="{{ page.figure_width }}" height="{{ page.figure_height }}" alt="{{ page.figure_alt | escape }}"{% if page.plot_data %} data-plot-data="{{ page.plot_data }}"{% endif %}>
         <figcaption>{{ page.figure_caption | escape }}</figcaption>
       </figure>
       {% endif %}
