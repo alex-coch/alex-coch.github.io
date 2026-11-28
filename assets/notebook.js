@@ -59,6 +59,12 @@
         hint.textContent = 'Swipe to see more';
         hint.hidden = true;
         scroller.prepend(hint);
+        scroller.addEventListener('scroll', function dismissHint() {
+          if (hint.hidden || scroller.scrollLeft <= 0) return;
+          hint.setAttribute('data-dismissed', '');
+          hint.hidden = true;
+          scroller.removeEventListener('scroll', dismissHint);
+        }, {passive: true});
       }
       tables.push({scroller, hint});
       observer.observe(scroller);
@@ -67,7 +73,8 @@
 
     return () => {
       for (const {scroller, hint} of tables) {
-        hint.hidden = !mobile.matches || scroller.scrollWidth <= scroller.clientWidth;
+        hint.hidden = hint.hasAttribute('data-dismissed')
+          || !mobile.matches || scroller.scrollWidth <= scroller.clientWidth;
       }
     };
   }
