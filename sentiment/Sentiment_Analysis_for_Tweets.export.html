@@ -13066,7 +13066,7 @@ div#notebook {
         }
     });
     </script>
-    <!-- End of mathjax configuration --><link rel="stylesheet" href="/assets/notebook-export.css?v=1">
+    <!-- End of mathjax configuration --><link rel="stylesheet" href="/assets/notebook-export.css?v=6">
 </head>
 <body>
   <div tabindex="-1" id="notebook" class="border-box-sizing">
@@ -13876,6 +13876,7 @@ Logistic Regression Accuracy: 0.4931656642974303
 <p>To recap what just happened, we created a logistic regression classifier by doing a grid search for the best parameters for C (regularization parameter), solver type, and multi_class handling, just like we did for the decision tree classifier.</p>
 <p>We also created a dummy classifier that just picks the most common class in the development set for each prediction.</p>
 <p>The table below describes the different classifiers and their accuracy scores.</p>
+<div class="notebook-table-scroll">
 <table>
 <tr>
 <th>Classifier</th>
@@ -13893,7 +13894,8 @@ Logistic Regression Accuracy: 0.4931656642974303
 <td>Logistic Regression classifier</td>
 <td>49.3</td>
 </tr>
-</table><p>As we can see, both classifiers are better than the 'dummy' classifier which just picks the most common class all the time.</p>
+</table>
+</div><p>As we can see, both classifiers are better than the 'dummy' classifier which just picks the most common class all the time.</p>
 
 </div>
 </div>
