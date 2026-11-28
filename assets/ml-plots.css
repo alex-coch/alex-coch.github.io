@@ -1,0 +1,47 @@
+:root {
+  --ml-plot-blend: multiply;
+  --ml-plot-filter: none;
+}
+
+:root[data-theme="dark"] {
+  --ml-plot-blend: screen;
+  --ml-plot-filter: invert(1) hue-rotate(180deg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ml-plot-blend: screen;
+    --ml-plot-filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+/* Blend out the light matte. In dark mode lift labels and keep series distinct. */
+.archive-figure img:not([data-plot-data], .ml-plot-data),
+#notebook-container .output_png img:not([data-plot-data], .ml-plot-data),
+.ml-plot > img[data-plot-data] {
+  mix-blend-mode: var(--ml-plot-blend);
+  filter: var(--ml-plot-filter);
+}
+
+/* Keep the source pixels where brightness or colour encodes data. */
+.ml-plot {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.ml-plot > .ml-plot-data {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media print {
+  :root[data-theme] {
+    --ml-plot-blend: normal;
+    --ml-plot-filter: none;
+  }
+}
