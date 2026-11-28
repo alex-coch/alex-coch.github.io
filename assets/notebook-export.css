@@ -30,6 +30,7 @@ div#notebook-container {
 #notebook-container .output_text pre {background:var(--panel);color:var(--ink)}
 #notebook-container .highlight pre,#notebook-container .output_text pre {overflow:auto}
 #notebook-container .output_html {overflow:auto}
+#notebook-container .rendered_html * + .notebook-table-scroll {margin-top:1em}
 #notebook-container .colab-df-container {display:flex;flex-wrap:wrap;gap:12px}
 #notebook-container .rendered_html table {border-color:var(--line);color:var(--ink)}
 #notebook-container .rendered_html tbody tr {background:var(--page)}
@@ -47,6 +48,9 @@ div#notebook-container {
   #notebook-container .prompt {display:none}
   #notebook-container .output_subarea {max-width:100%;padding-inline:.25rem}
   #notebook-container .text_cell_render {padding-inline:.25rem}
+  #notebook-container .notebook-table-scroll {max-width:100%;overflow-x:auto}
+  #notebook-container .rendered_html table {table-layout:auto;overflow-wrap:normal}
+  #notebook-container .rendered_html thead th {white-space:nowrap}
 }
 
 #notebook-container .notebook-chart-open {
