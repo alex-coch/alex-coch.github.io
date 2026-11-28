@@ -18,7 +18,8 @@
 /* Blend out the light matte. In dark mode lift labels and keep series distinct. */
 .archive-figure img:not([data-plot-data], .ml-plot-data),
 #notebook-container .output_png img:not([data-plot-data], .ml-plot-data),
-.ml-plot > img[data-plot-data] {
+.ml-plot > img[data-plot-data],
+.notebook-chart-image > img {
   mix-blend-mode: var(--ml-plot-blend);
   filter: var(--ml-plot-filter);
 }
