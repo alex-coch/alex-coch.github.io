@@ -20,18 +20,16 @@
       .filter(image => image.naturalWidth >= 600);
 
     for (const [index, image] of images.entries()) {
-      const output = image.closest('.output_png');
-      if (output.querySelector('.notebook-chart-open')) continue;
+      const source = image.closest('.ml-plot') || image;
+      if (source.parentElement.matches('.notebook-chart-open')) continue;
       const number = index + 1;
       const button = doc.createElement('button');
       button.type = 'button';
       button.className = 'notebook-chart-open';
-      button.textContent = 'Enlarge chart';
       button.setAttribute('aria-label', 'Enlarge chart ' + number);
       button.setAttribute('aria-haspopup', 'dialog');
 
       button.addEventListener('click', () => {
-        const source = image.closest('.ml-plot') || image;
         const copy = source.cloneNode(true);
         const enlargedImage = copy.matches('img') ? copy : copy.querySelector('img[data-plot-data]');
         enlargedImage.alt ||= 'Chart ' + number + ' from the notebook';
@@ -42,7 +40,8 @@
         chartDialog.showModal();
         chartScroll.scrollTo(0, 0);
       });
-      output.append(button);
+      source.before(button);
+      button.append(source);
     }
   }
 
