@@ -1,7 +1,50 @@
 (() => {
   const frame = document.getElementById('notebook-export');
   const root = document.documentElement;
+  const chartDialog = document.getElementById('notebook-chart-dialog');
+  const chartScroll = chartDialog.querySelector('.notebook-chart-scroll');
+  const chartImage = chartDialog.querySelector('.notebook-chart-image');
+  const chartTitle = document.getElementById('notebook-chart-title');
+  let chartTrigger;
   let resizeObserver;
+
+  chartDialog.addEventListener('close', () => {
+    chartImage.replaceChildren();
+    chartTrigger?.focus({preventScroll: true});
+    chartTrigger = null;
+  });
+
+  function addChartButtons(doc) {
+    if (typeof chartDialog.showModal !== 'function') return;
+    const images = Array.from(doc.querySelectorAll('.output_png img:not(.ml-plot-data)'))
+      .filter(image => image.naturalWidth >= 600);
+
+    for (const [index, image] of images.entries()) {
+      const output = image.closest('.output_png');
+      if (output.querySelector('.notebook-chart-open')) continue;
+      const number = index + 1;
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'notebook-chart-open';
+      button.textContent = 'Enlarge chart';
+      button.setAttribute('aria-label', 'Enlarge chart ' + number);
+      button.setAttribute('aria-haspopup', 'dialog');
+
+      button.addEventListener('click', () => {
+        const source = image.closest('.ml-plot') || image;
+        const copy = source.cloneNode(true);
+        const enlargedImage = copy.matches('img') ? copy : copy.querySelector('img[data-plot-data]');
+        enlargedImage.alt ||= 'Chart ' + number + ' from the notebook';
+        chartImage.style.width = image.naturalWidth + 'px';
+        chartImage.replaceChildren(copy);
+        chartTitle.textContent = 'Enlarged chart ' + number;
+        chartTrigger = button;
+        chartDialog.showModal();
+        chartScroll.scrollTo(0, 0);
+      });
+      output.append(button);
+    }
+  }
 
   function fragment() {
     try { return decodeURIComponent(location.hash.slice(1)); }
@@ -42,6 +85,7 @@
     }
 
     syncTheme();
+    addChartButtons(doc);
     fitNotebook();
     resizeObserver = new ResizeObserver(fitNotebook);
     resizeObserver.observe(notebook);

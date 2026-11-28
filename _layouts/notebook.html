@@ -8,10 +8,10 @@
   <link rel="icon" href="/assets/ak.svg?v=3" type="image/svg+xml">
   <script src="/assets/theme.js?v=2"></script>
   <link rel="stylesheet" href="/assets/portfolio.css?v=72">
-  <link rel="stylesheet" href="/assets/notebook.css?v=1">
+  <link rel="stylesheet" href="/assets/notebook.css?v=2">
   <script defer src="/assets/portfolio-nav.js?v=9"></script>
-  <script defer src="/assets/notebook.js?v=1"></script>
-<link rel="stylesheet" href="/assets/ml-plots.css?v=1">
+  <script defer src="/assets/notebook.js?v=2"></script>
+<link rel="stylesheet" href="/assets/ml-plots.css?v=2">
 <script defer src="/assets/ml-plots.js?v=1"></script>
 </head>
 <body>
@@ -79,5 +79,16 @@
     <iframe id="notebook-export" src="{{ page.export }}" title="{{ page.title | escape }} notebook"></iframe>
   </section>
 </main>
+<dialog id="notebook-chart-dialog" aria-labelledby="notebook-chart-title">
+  <div class="notebook-chart-bar">
+    <h2 id="notebook-chart-title">Enlarged chart</h2>
+    <form method="dialog">
+      <button autofocus>Close</button>
+    </form>
+  </div>
+  <div class="notebook-chart-scroll" role="region" aria-label="Scrollable chart" tabindex="0">
+    <div class="notebook-chart-image"></div>
+  </div>
+</dialog>
 </body>
 </html>
