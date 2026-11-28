@@ -36,6 +36,11 @@ div#notebook-container {
 #notebook-container .rendered_html tbody tr {background:var(--page)}
 #notebook-container .rendered_html tbody tr:nth-child(odd),
 #notebook-container .rendered_html tbody tr:hover {background:var(--panel)}
+#notebook-container .notebook-table-swipe {
+  position:sticky;inset-inline-start:0;width:fit-content;max-width:100%;
+  margin:0 0 .4rem;color:var(--muted);font-size:.8rem
+}
+#notebook-container .notebook-table-swipe + table {margin-top:0}
 /* Jupyter isolates each output in its own stacking context. */
 #notebook-container .output_png {background:var(--page)}
 #notebook-container .output_png img,#notebook-container .output_svg svg {max-width:100%;height:auto}

@@ -1,6 +1,7 @@
 (() => {
   const frame = document.getElementById('notebook-export');
   const root = document.documentElement;
+  const mobile = window.matchMedia('(max-width: 40rem)');
   const chartDialog = document.getElementById('notebook-chart-dialog');
   const chartScroll = chartDialog.querySelector('.notebook-chart-scroll');
   const chartImage = chartDialog.querySelector('.notebook-chart-image');
@@ -45,6 +46,32 @@
     }
   }
 
+  function watchTableOverflow(notebook, observer) {
+    const tables = [];
+    for (const scroller of notebook.querySelectorAll('.notebook-table-scroll, .output_html')) {
+      const table = scroller.querySelector('table');
+      if (!table) continue;
+
+      let hint = scroller.querySelector(':scope > .notebook-table-swipe');
+      if (!hint) {
+        hint = notebook.ownerDocument.createElement('p');
+        hint.className = 'notebook-table-swipe';
+        hint.textContent = 'Swipe to see more';
+        hint.hidden = true;
+        scroller.prepend(hint);
+      }
+      tables.push({scroller, hint});
+      observer.observe(scroller);
+      observer.observe(table);
+    }
+
+    return () => {
+      for (const {scroller, hint} of tables) {
+        hint.hidden = !mobile.matches || scroller.scrollWidth <= scroller.clientWidth;
+      }
+    };
+  }
+
   function fragment() {
     try { return decodeURIComponent(location.hash.slice(1)); }
     catch { return ''; }
@@ -85,8 +112,13 @@
 
     syncTheme();
     addChartButtons(doc);
+    resizeObserver = new ResizeObserver(() => {
+      updateTableHints();
+      fitNotebook();
+    });
+    const updateTableHints = watchTableOverflow(notebook, resizeObserver);
+    updateTableHints();
     fitNotebook();
-    resizeObserver = new ResizeObserver(fitNotebook);
     resizeObserver.observe(notebook);
 
     doc.addEventListener('click', event => {
