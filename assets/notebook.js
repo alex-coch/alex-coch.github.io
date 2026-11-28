@@ -59,11 +59,24 @@
         hint.textContent = 'Swipe to see more';
         hint.hidden = true;
         scroller.prepend(hint);
-        scroller.addEventListener('scroll', function dismissHint() {
+
+        const tableId = scroller.dataset.tableId || table.closest('[id^="df-"]')?.id;
+        const path = notebook.ownerDocument.location.pathname;
+        const storageKey = tableId && `portfolio-notebook-table-swipe:v1:${path}:${tableId}`;
+        try {
+          if (storageKey && localStorage.getItem(storageKey) === 'dismissed') {
+            hint.setAttribute('data-dismissed', '');
+          }
+        } catch { /* Storage can be disabled. */ }
+
+        if (!hint.hasAttribute('data-dismissed')) scroller.addEventListener('scroll', function dismissHint() {
           if (hint.hidden || scroller.scrollLeft <= 0) return;
           hint.setAttribute('data-dismissed', '');
           hint.hidden = true;
           scroller.removeEventListener('scroll', dismissHint);
+          try {
+            if (storageKey) localStorage.setItem(storageKey, 'dismissed');
+          } catch { /* The hint still stays hidden for this visit. */ }
         }, {passive: true});
       }
       tables.push({scroller, hint});
