@@ -30,6 +30,7 @@ div#notebook-container {
 #notebook-container .output_text pre {background:var(--panel);color:var(--ink)}
 #notebook-container .highlight pre,#notebook-container .output_text pre {overflow:auto}
 #notebook-container .output_html {overflow:auto}
+#notebook-container .colab-df-container {display:flex;flex-wrap:wrap;gap:12px}
 #notebook-container .rendered_html table {border-color:var(--line);color:var(--ink)}
 #notebook-container .rendered_html tbody tr {background:var(--page)}
 #notebook-container .rendered_html tbody tr:nth-child(odd),
