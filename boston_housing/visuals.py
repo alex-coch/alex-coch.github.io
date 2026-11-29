@@ -4,18 +4,43 @@
 import warnings
 
 #
-# Display inline matplotlib plots with IPython
-from IPython import get_ipython
+# Display transparent PNGs in notebook output
+from io import BytesIO
+
+from IPython.display import Image, display
 ###########################################
 
 import matplotlib.pyplot as pl
+from matplotlib.patheffects import withStroke
+from matplotlib.text import Text
 import numpy as np
 import sklearn.model_selection as curves
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.model_selection import ShuffleSplit, train_test_split
 
 warnings.filterwarnings("ignore", category=UserWarning, module="matplotlib")
-get_ipython().run_line_magic('matplotlib', 'inline')
+
+
+def show_plot(fig):
+    """Display a transparent PNG with labels readable on light and dark backgrounds."""
+    outline = [withStroke(linewidth=1.8, foreground="#344559")]
+    for text in fig.findobj(match=Text):
+        text.set_color("#f5f8fc")
+        text.set_path_effects(outline)
+
+    for ax in fig.axes:
+        for spine in ax.spines.values():
+            spine.set_color("#718297")
+        ax.tick_params(color="#718297")
+        legend = ax.get_legend()
+        if legend:
+            legend.get_frame().set_facecolor("none")
+            legend.get_frame().set_edgecolor("#718297")
+
+    with BytesIO() as image:
+        fig.savefig(image, format="png", transparent=True, bbox_inches="tight")
+        display(Image(data=image.getvalue(), format="png"))
+    pl.close(fig)
 
 
 def model_learning(x, y):
@@ -67,9 +92,7 @@ def model_learning(x, y):
     ax.legend(bbox_to_anchor=(1.05, 2.05), loc='lower left', borderaxespad=0.)
     fig.suptitle('Decision Tree Learning Performances', fontsize=16, y=1.03)
     fig.tight_layout()
-
-
-#    fig.show()
+    show_plot(fig)
 
 
 def model_complexity(x, y):
@@ -94,7 +117,7 @@ def model_complexity(x, y):
     test_std = np.std(test_scores, axis=1)
 
     # Plot the validation curve
-    pl.figure(figsize=(7, 5))
+    fig = pl.figure(figsize=(7, 5))
     pl.title('Decision Tree Complexity Performance')
     pl.plot(max_depth, train_mean, 'o-', color='r', label='Training Score')
     pl.plot(max_depth, test_mean, 'o-', color='g', label='Validation Score')
@@ -108,7 +131,7 @@ def model_complexity(x, y):
     pl.xlabel('Maximum Depth')
     pl.ylabel('Score')
     pl.ylim([-0.05, 1.05])
-    pl.show()
+    show_plot(fig)
 
 
 def predict_trials(x, y, fitter, data):
