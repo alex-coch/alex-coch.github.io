@@ -5,9 +5,10 @@ import warnings
 
 #
 # Display transparent PNGs in notebook output
+from base64 import b64encode
 from io import BytesIO
 
-from IPython.display import Image, display
+from IPython.display import display
 ###########################################
 
 import matplotlib.pyplot as pl
@@ -39,7 +40,15 @@ def show_plot(fig):
 
     with BytesIO() as image:
         fig.savefig(image, format="png", transparent=True, bbox_inches="tight")
-        display(Image(data=image.getvalue(), format="png"))
+        png = b64encode(image.getvalue()).decode("ascii")
+
+    # Colab adds a white matte to native PNG outputs, including transparent PNGs.
+    # An HTML image preserves the theme background. Keep PNG for other frontends.
+    display({
+        "text/plain": "Matplotlib figure",
+        "text/html": f'<img src="data:image/png;base64,{png}" alt="Matplotlib figure" style="background:transparent;max-width:100%;height:auto">',
+        "image/png": png,
+    }, raw=True)
     pl.close(fig)
 
 
