@@ -15,6 +15,10 @@ from urllib.request import Request, urlopen
 SYNC_FROM = datetime.fromisoformat("2026-11-22T00:00:00+01:00")
 
 POST_LIST = re.compile(r'(<ul class="post-list">\n)(.*?)(^  </ul>)', re.DOTALL | re.MULTILINE)
+HOME_POST_LIST = re.compile(
+    r'(<ul class="post-list featured-posts">\n)(.*?)(^  </ul>)', re.DOTALL | re.MULTILINE
+)
+POST_ROW = re.compile(r'^    <li(?: [^>]*)?>.*?</li>\n', re.DOTALL | re.MULTILINE)
 SYNCED_ROW = re.compile(r'^    <li data-published-at="([^"]+)">.*</li>\n', re.MULTILINE)
 FEED_PATH = re.compile(r"/feed/update/urn:li:(?:activity|share|ugcPost):(\d+)/?")
 POST_PATH = re.compile(r"/posts/[\w%-]+-(?:activity|share)-(\d+)(?:-[\w-]+)?/?")
@@ -145,6 +149,15 @@ def add_posts(page, posts):
     return page[:match.start(2)] + result + page[match.end(2):], len(new_rows)
 
 
+def update_home_posts(home, archive):
+    archive_list = POST_LIST.search(archive)
+    home_list = HOME_POST_LIST.search(home)
+    if not archive_list or not home_list:
+        raise RuntimeError("Could not find both portfolio post lists.")
+    latest = "".join(POST_ROW.findall(archive_list[2])[:3])
+    return home[:home_list.start(2)] + latest + home[home_list.end(2):]
+
+
 def main():
     token = os.environ.get("BUFFER_API_KEY")
     if not token:
@@ -160,8 +173,13 @@ def main():
     page = Path("posts/index.html")
     posts = list(get_posts(token, query_buffer, channel))
     updated, added = add_posts(page.read_text(), posts)
+    home = Path("index.html")
+    original_home = home.read_text()
+    updated_home = update_home_posts(original_home, updated)
     if added:
         page.write_text(updated)
+    if updated_home != original_home:
+        home.write_text(updated_home)
 
     print(f"Buffer connection verified. Read {len(posts)} sent post(s), added {added} LinkedIn link(s).")
     without_link = sum(not linkedin_link(post["externalLink"]) for post in posts)

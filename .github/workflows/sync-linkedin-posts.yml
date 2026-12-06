@@ -41,14 +41,14 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: python3 .github/scripts/sync_buffer_posts.py
 
-      - name: Save new links to the archive
+      - name: Save the updated archive and homepage posts
         run: |
-          if git diff --quiet -- posts/index.html; then
+          if git diff --quiet -- posts/index.html index.html; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add posts/index.html
+          git add posts/index.html index.html
           git commit -m 'Sync LinkedIn posts from Buffer'
           git push origin HEAD:main
 
